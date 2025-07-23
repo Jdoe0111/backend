@@ -3,7 +3,7 @@ import { BRAND_MODULE } from "../../../../modules/brand"
 import { Brand } from "../route"
 
 export const DELETE = async (
-  req: MedusaRequest,
+  req: MedusaRequest<{title: string, image: string}>,
   res: MedusaResponse
 ) => {
   const { brandId } = req.params
@@ -14,7 +14,7 @@ export const DELETE = async (
 }
 
 export const GET = async (
-  req: MedusaRequest,
+  req: MedusaRequest<{title: string, image: string}>,
   res: MedusaResponse
 ) => {
   const { brandId } = req.params
@@ -25,7 +25,7 @@ export const GET = async (
 }
 
 export const PUT = async (
-  req: MedusaRequest,
+  req: MedusaRequest<{title: string, image: string}>,
   res: MedusaResponse
 ) => {
   const { brandId } = req.params

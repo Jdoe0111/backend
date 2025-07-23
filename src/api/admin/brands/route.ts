@@ -11,7 +11,7 @@ export interface Brand {
 }
 
 export const POST = async (
-  req: MedusaRequest,
+  req: MedusaRequest<{title: string, image: string}>,
   res: MedusaResponse
 ) => {
   const data = req.body as Brand
@@ -22,7 +22,7 @@ export const POST = async (
 }
 
 // export const GET = async (
-//   req: MedusaRequest,
+//   req: MedusaRequest<{title: string, image: string}>,
 //   res: MedusaResponse
 // ) => {
 //   const brandsService = req.scope.resolve(BRAND_MODULE)
@@ -32,7 +32,7 @@ export const POST = async (
 // }
 
 export const GET = async (
-  req: MedusaRequest,
+  req: MedusaRequest<{title: string, image: string}>,
   res: MedusaResponse
 ) => {
   const query = req.scope.resolve("query")
