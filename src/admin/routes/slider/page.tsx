@@ -1,14 +1,13 @@
-import { defineRouteConfig, RouteConfig } from "@medusajs/admin-sdk"
+import { defineRouteConfig } from "@medusajs/admin-sdk"
 import { Pencil, Trash } from "@medusajs/icons"
 import { Button, Container, FocusModal, Heading, IconButton, Input, Label, toast, usePrompt } from "@medusajs/ui"
 import { useEffect, useState } from "react"
 import { Controller, useForm } from "react-hook-form"
+import { ActionMenu } from "../../components/action-menu"
 import { FileType, FileUpload } from "../../components/file-upload"
 import { Header } from "../../components/header"
-import { sdk } from "../../lib/sdk"
 import { Table } from "../../components/table"
-import { ActionMenu } from "../../components/action-menu"
-import { Link } from "react-router-dom"
+import { sdk } from "../../lib/sdk"
 import useTranslation from "../../lib/useTranslation"
 
 const sliderTrans = useTranslation("slider")
@@ -48,7 +47,11 @@ const Slider = () => {
     const { handleSubmit, resetField, setValue, reset, control } = useForm({
         defaultValues: {
             title: "",
+            title_ar: "",
+            title_en: "",
             description: "",
+            description_ar: "",
+            description_en: "",
             image: null,
         }
     })
@@ -114,6 +117,10 @@ const Slider = () => {
         if (!slideData) return;
         setValue("title", slideData.title || null)
         setValue("description", slideData.description || "")
+        setValue("title_ar", slideData.title_ar || null)
+        setValue("description_ar", slideData.description_ar || "")
+        setValue("title_en", slideData.title_en || null)
+        setValue("description_en", slideData.description_en || "")
         setPreview(slideData.image)
     }, [slideData])
     return (
@@ -145,7 +152,7 @@ const Slider = () => {
                         </div>
                     </FocusModal.Header>
                     <FocusModal.Body>
-                        <div className="flex flex-1 flex-col items-center overflow-y-auto">
+                        <div className="flex flex-1 flex-col items-center max-h-[600px] overflow-y-auto max-h-[550px]">
                             <div className="mx-auto flex w-full max-w-[720px] flex-col gap-y-4 px-2 py-8">
                                 <Heading>{sliderTrans("create")}</Heading>
                                 <Controller 
@@ -161,11 +168,55 @@ const Slider = () => {
                                 />
                                 <Controller 
                                     control={ control }
+                                    name="title_ar"
+                                    render={
+                                        ({ field }) => 
+                                        <div>
+                                            <Label className="mb-2 block" size="small" weight="plus">{commonTrans("title_ar")}</Label>
+                                            <Input { ...field } />
+                                        </div>
+                                    }
+                                />
+                                <Controller 
+                                    control={ control }
+                                    name="title_en"
+                                    render={
+                                        ({ field }) => 
+                                        <div>
+                                            <Label className="mb-2 block" size="small" weight="plus">{commonTrans("title_en")}</Label>
+                                            <Input { ...field } />
+                                        </div>
+                                    }
+                                />
+                                <Controller 
+                                    control={ control }
                                     name="description"
                                     render={
                                         ({ field }) => 
                                         <div>
                                             <Label className="mb-2 block" size="small" weight="plus">{commonTrans("description")}</Label>
+                                            <Input { ...field } />
+                                        </div>
+                                    }
+                                />
+                                <Controller 
+                                    control={ control }
+                                    name="description_ar"
+                                    render={
+                                        ({ field }) => 
+                                        <div>
+                                            <Label className="mb-2 block" size="small" weight="plus">{commonTrans("description_ar")}</Label>
+                                            <Input { ...field } />
+                                        </div>
+                                    }
+                                />
+                                <Controller 
+                                    control={ control }
+                                    name="description_en"
+                                    render={
+                                        ({ field }) => 
+                                        <div>
+                                            <Label className="mb-2 block" size="small" weight="plus">{commonTrans("description_en")}</Label>
                                             <Input { ...field } />
                                         </div>
                                     }

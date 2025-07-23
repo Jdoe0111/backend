@@ -72,6 +72,8 @@ const Brands = () => {
         if (response.success) {
             toast.success(brandTrans("delete_success"))
             setBrands(prev => prev.filter(brand => brand.id !== id))
+            setBrandData(null)
+            form.reset()
         }
     }
     const handleEdit = async (id: string) => {
@@ -190,7 +192,7 @@ const Brands = () => {
                                                         </IconButton>
                                                         <img src={ preview } alt="Side image preview" className="mx-auto max-h-full max-w-full h-full object-cover"/>
                                                     </div> :
-                                                    <FileUpload label={commonTrans("title")} formats={ ["png", "jpg", "jpeg"] } name={ field.name } onUploaded={ (fileObj) => handleFileUpload(field, fileObj) }/>
+                                                    <FileUpload label={brandTrans("image")} formats={ ["png", "jpg", "jpeg"] } name={ field.name } onUploaded={ (fileObj) => handleFileUpload(field, fileObj) }/>
                                                 )
                                                 }}
                                             />

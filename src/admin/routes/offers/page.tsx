@@ -15,6 +15,8 @@ const Offers = () => {
     const form = useForm({
         defaultValues: {
             title: "",
+            title_ar: "",
+            title_en: "",
             price: 0,
             image: "",
         }
@@ -175,6 +177,38 @@ const Offers = () => {
                                                         <div className="flex items-center gap-x-1">
                                                             <Label size="small" weight="plus">
                                                                 {commonTrans("title")}
+                                                            </Label>
+                                                        </div>
+                                                        <Input {...field} />
+                                                    </div>
+                                                )
+                                                }}
+                                            />
+                                            <Controller
+                                                control={form.control}
+                                                name="title_ar"
+                                                render={({ field }) => {
+                                                return (
+                                                    <div className="flex flex-col space-y-2">
+                                                        <div className="flex items-center gap-x-1">
+                                                            <Label size="small" weight="plus">
+                                                                {commonTrans("title_ar")}
+                                                            </Label>
+                                                        </div>
+                                                        <Input {...field} />
+                                                    </div>
+                                                )
+                                                }}
+                                            />
+                                            <Controller
+                                                control={form.control}
+                                                name="title_en"
+                                                render={({ field }) => {
+                                                return (
+                                                    <div className="flex flex-col space-y-2">
+                                                        <div className="flex items-center gap-x-1">
+                                                            <Label size="small" weight="plus">
+                                                                {commonTrans("title_en")}
                                                             </Label>
                                                         </div>
                                                         <Input {...field} />
