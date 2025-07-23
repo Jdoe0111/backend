@@ -21,7 +21,28 @@ module.exports = defineConfig({
   },
   modules: [
     {
-      resolve: "./src/modules/brand"
+      resolve: "./src/modules/brand",
+    },
+    {
+      resolve: "./src/modules/offer",
+    },
+    {
+      resolve: "./src/modules/slide",
+    },
+    {
+      resolve: "./src/modules/socials",
+    },
+    {
+      resolve: "./src/modules/review",
+    },
+    {
+      resolve: "./src/modules/faq"
+    },
+    {
+      resolve: "./src/modules/contact"
+    },
+    {
+      resolve: "./src/modules/translation"
     }
-  ]
+  ],
 })
