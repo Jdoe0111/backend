@@ -28,7 +28,7 @@ module.exports = defineConfig({
             resolve: "@medusajs/medusa/file-local",
             id: "local",
             options: {
-              backend_url: `${process.env.MEDUSA_BACKEND_URL}/static`
+              backend_url: "/static"
             },
           },
         ],
