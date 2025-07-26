@@ -24,6 +24,24 @@
           "nullable": false,
           "mappedType": "text"
         },
+        "title_ar": {
+          "name": "title_ar",
+          "type": "text",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "mappedType": "text"
+        },
+        "title_en": {
+          "name": "title_en",
+          "type": "text",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "mappedType": "text"
+        },
         "price": {
           "name": "price",
           "type": "text",

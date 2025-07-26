@@ -68,7 +68,6 @@ const Offers = () => {
         else if (image){
             imageUrl = image
         }
-        console.log(data)
         const response = await sdk.client.fetch(`/admin/offers/${ offerData.id }`, {
             method: "PUT",
             body: imageUrl ? { ..._data, image: imageUrl } : _data
@@ -77,7 +76,7 @@ const Offers = () => {
             const { offer } = response
             handleClose()
             toast.success(offerTrans("add_success"))
-            setOffers(prev => [offer, ...prev.filter(_offer => _offer.id !== offer.id)])
+            setOffers(prev => prev.map(_offer => _offer.id === offer?.[0].id ? offer?.[0] : _offer))
         }
     })
     const handleDeleteImage = () => {
@@ -110,13 +109,14 @@ const Offers = () => {
     useEffect(() => {
         ( async () => {
             const response = await sdk.client.fetch('/admin/offers')
-            console.log(response)
             setOffers(response.offers)
         })()
     }, [])
     useEffect(() => {
         if (!offerData) return;
         form.setValue("title", offerData.title || null)
+        form.setValue("title_ar", offerData.title_ar || null)
+        form.setValue("title_en", offerData.title_en || null)
         form.setValue("price", offerData.price || "")
         setPreview(offerData.image)
     }, [offerData])
@@ -274,14 +274,14 @@ const Offers = () => {
                                 {
                                     actions: [
                                         {
-                                            icon: <Trash />,
-                                            label: commonTrans("delete"),
-                                            onClick: () => handleDelete(id)
-                                        },
-                                        {
                                             icon: <Pencil />,
                                             label: commonTrans("edit"),
                                             onClick: () => handleEdit(id)
+                                        },
+                                        {
+                                            icon: <Trash />,
+                                            label: commonTrans("delete"),
+                                            onClick: () => handleDelete(id)
                                         }
                                     ]
                                 }
